@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="eGFR Friend 5.1">
-<title>The eGFR Friend 5.1</title>
+<meta name="apple-mobile-web-app-title" content="eGFR Friend 6.1">
+<title>The eGFR Friend 6.1</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='11' y='1' width='10' height='3' rx='1.5' fill='%23c0325a'/%3E%3Crect x='13' y='3' width='6' height='22' rx='3' fill='%23fde8ed' stroke='%23c0325a' stroke-width='1.5'/%3E%3Cellipse cx='16' cy='25' rx='3' ry='3' fill='%23f5c842' stroke='%23c0325a' stroke-width='1.5'/%3E%3Crect x='13' y='17' width='6' height='8' fill='%23f5c842' opacity='0.85'/%3E%3C/svg%3E">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-  :root {
+  :root, .theme-pink {
     --bg: #fff5f7;
     --bg-secondary: #fde8ed;
     --bg-tertiary: #fcd5de;
@@ -26,9 +26,48 @@
     --radius-md: 8px;
     --radius-lg: 12px;
   }
+  .theme-blue {
+    --bg: #f4f8fd;
+    --bg-secondary: #e2ecf7;
+    --bg-tertiary: #c8d9ec;
+    --text: #0a1a2e;
+    --text-muted: #405a7a;
+    --text-faint: #7090b0;
+    --border: rgba(30,80,150,0.15);
+    --border-med: rgba(30,80,150,0.28);
+    --accent: #1e5aa0;
+    --accent-bg: #e2ecf7;
+    --accent-light: #b0cae8;
+  }
+  .theme-teal {
+    --bg: #f0f8f6;
+    --bg-secondary: #d8ede8;
+    --bg-tertiary: #b8ddd4;
+    --text: #0a2420;
+    --text-muted: #305a52;
+    --text-faint: #708a82;
+    --border: rgba(30,120,100,0.15);
+    --border-med: rgba(30,120,100,0.28);
+    --accent: #1a7a68;
+    --accent-bg: #d8ede8;
+    --accent-light: #a5d5ca;
+  }
+  .theme-neutral {
+    --bg: #f6f6f5;
+    --bg-secondary: #eaeaea;
+    --bg-tertiary: #d5d5d4;
+    --text: #1a1a1a;
+    --text-muted: #555555;
+    --text-faint: #999999;
+    --border: rgba(0,0,0,0.12);
+    --border-med: rgba(0,0,0,0.22);
+    --accent: #444444;
+    --accent-bg: #eaeaea;
+    --accent-light: #c0c0c0;
+  }
 
   @media (prefers-color-scheme: dark) {
-    :root {
+    :root:not(.theme-blue):not(.theme-teal):not(.theme-neutral), .theme-pink {
       --bg: #2a0a14;
       --bg-secondary: #3d1020;
       --bg-tertiary: #4d152a;
@@ -40,6 +79,45 @@
       --accent: #f07090;
       --accent-bg: #3d1020;
       --accent-light: #5a1828;
+    }
+    .theme-blue {
+      --bg: #0d1a2e;
+      --bg-secondary: #172a44;
+      --bg-tertiary: #1f3556;
+      --text: #e2ecf7;
+      --text-muted: #90b0d0;
+      --text-faint: #6080a0;
+      --border: rgba(150,190,230,0.15);
+      --border-med: rgba(150,190,230,0.28);
+      --accent: #7bafe0;
+      --accent-bg: #172a44;
+      --accent-light: #2c4670;
+    }
+    .theme-teal {
+      --bg: #0d201c;
+      --bg-secondary: #16302a;
+      --bg-tertiary: #1e3d36;
+      --text: #d8ede8;
+      --text-muted: #8fbfb4;
+      --text-faint: #608a82;
+      --border: rgba(140,220,200,0.15);
+      --border-med: rgba(140,220,200,0.28);
+      --accent: #6fc4b2;
+      --accent-bg: #16302a;
+      --accent-light: #274a42;
+    }
+    .theme-neutral {
+      --bg: #1a1a1a;
+      --bg-secondary: #262626;
+      --bg-tertiary: #333333;
+      --text: #e8e8e8;
+      --text-muted: #a0a0a0;
+      --text-faint: #707070;
+      --border: rgba(255,255,255,0.12);
+      --border-med: rgba(255,255,255,0.22);
+      --accent: #c0c0c0;
+      --accent-bg: #262626;
+      --accent-light: #444444;
     }
   }
 
@@ -329,6 +407,94 @@
     font-size: 11px; color: var(--text-faint);
     text-align: center; padding: 0 1rem; line-height: 1.6; margin-top: 0.5rem;
   }
+
+  /* Theme picker */
+  .theme-picker {
+    display: flex; gap: 6px; align-items: center;
+    padding: 6px 10px; background: var(--bg-secondary);
+    border-radius: 16px; border: 0.5px solid var(--border);
+    flex-shrink: 0;
+  }
+  .theme-picker-label {
+    font-size: 9px; color: var(--text-faint); font-weight: 500;
+    text-transform: uppercase; letter-spacing: 0.05em; margin-right: 2px;
+  }
+  .theme-swatch {
+    width: 16px; height: 16px; border-radius: 50%;
+    cursor: pointer; border: 1.5px solid transparent;
+    transition: transform 0.15s, border-color 0.15s;
+  }
+  .theme-swatch:hover { transform: scale(1.15); }
+  .theme-swatch.active { border-color: var(--text); transform: scale(1.15); }
+  .theme-swatch.pink { background: #c0325a; }
+  .theme-swatch.blue { background: #1e5aa0; }
+  .theme-swatch.teal { background: #1a7a68; }
+  .theme-swatch.neutral { background: #555555; }
+
+  /* CKD stage scale */
+  .ckd-scale-card {
+    background: var(--bg);
+    border-radius: var(--radius-lg);
+    border: 0.5px solid var(--border);
+    padding: 1rem 1.25rem;
+    margin-bottom: 0.75rem;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+  }
+  .ckd-scale-summary {
+    font-size: 13px; font-weight: 600; color: var(--accent);
+    margin-bottom: 10px; text-align: center;
+  }
+  .ckd-scale-summary .stage-detail {
+    font-size: 11px; color: var(--text-muted); font-weight: 400;
+    margin-top: 3px;
+  }
+  .ckd-scale-bar {
+    position: relative;
+    height: 30px;
+    display: flex;
+    border-radius: 6px;
+    overflow: hidden;
+    margin-bottom: 6px;
+  }
+  .ckd-zone {
+    flex: 1;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px; font-weight: 600;
+    color: #fff;
+    position: relative;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.15);
+  }
+  .ckd-zone.z1 { background: #4a9b5c; }  /* G1 - green */
+  .ckd-zone.z2 { background: #8bb84a; }  /* G2 - light green */
+  .ckd-zone.z3a { background: #d4a017; } /* G3a - yellow-amber */
+  .ckd-zone.z3b { background: #d97917; } /* G3b - orange */
+  .ckd-zone.z4 { background: #b83a1a; }  /* G4 - red-orange */
+  .ckd-zone.z5 { background: #7a1a1a; }  /* G5 - dark red */
+
+  .ckd-marker {
+    position: absolute; top: -3px; bottom: -3px;
+    width: 4px;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 3px;
+    box-shadow: 0 0 0 1px rgba(0,0,0,0.35), 0 2px 5px rgba(0,0,0,0.4);
+    transition: left 0.2s ease-out;
+  }
+  .ckd-marker.range {
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 2px;
+    box-shadow: 0 0 0 1px rgba(0,0,0,0.35), 0 2px 5px rgba(0,0,0,0.4);
+  }
+  .ckd-scale-legend {
+    position: relative;
+    height: 12px;
+    font-size: 9px; color: var(--text-faint);
+    margin-top: 2px;
+  }
+  .ckd-scale-legend span {
+    position: absolute;
+    transform: translateX(-50%);
+    white-space: nowrap;
+  }
 </style>
 </head>
 <body>
@@ -374,7 +540,7 @@
       </g>
     </svg>
     <div class="header-text">
-      <h1>The eGFR Friend 5.1</h1>
+      <h1>The eGFR Friend 6.1</h1>
       <div class="dept">Shaare Zedek Pediatric Nephrology</div>
       <div class="subtitle">Multi-formula kidney function estimator</div>
     </div>
@@ -382,6 +548,16 @@
 </header>
 
 <div class="container">
+
+  <div style="display: flex; justify-content: flex-end; margin-bottom: 8px;">
+    <div class="theme-picker" id="theme-picker">
+      <span class="theme-picker-label">Color</span>
+      <div class="theme-swatch pink" data-theme="pink" title="Pink"></div>
+      <div class="theme-swatch blue" data-theme="blue" title="Blue"></div>
+      <div class="theme-swatch teal" data-theme="teal" title="Teal"></div>
+      <div class="theme-swatch neutral" data-theme="neutral" title="Neutral"></div>
+    </div>
+  </div>
 
   <div class="card">
     <div class="card-title">Patient data</div>
@@ -398,7 +574,7 @@
         </select>
       </div>
       <div class="input-group">
-        <label>Height (cm)</label>
+        <label>Height (cm) <span style="color: var(--text-faint); font-weight: 400;">— optional</span></label>
         <input type="number" id="height" value="140" min="40" max="220" step="0.1" inputmode="decimal" oninput="calculate()">
       </div>
       <div class="input-group">
@@ -409,7 +585,7 @@
     <div class="non-enzymatic-row">
       <div class="non-enzymatic-label">
         Non-enzymatic creatinine assay
-        <span>Schwartz K = 0.55 instead of 0.413</span>
+        <span>Uses 1976 Schwartz: K varies by age & sex</span>
       </div>
       <button class="toggle-btn" id="ne-btn" onclick="toggleNE()">Off</button>
     </div>
@@ -436,7 +612,29 @@
     </div>
   </div>
 
-  <p class="disclaimer">For clinical decision support only. Verify all results before use. Enzymatic IDMS-traceable creatinine required for all formulas except Schwartz non-enzymatic mode. Results are estimates — trends over time are more informative than single values.<br><br><strong><a href="mailto:hteres@gmail.com" style="color: var(--accent); text-decoration: none;">Email us</a> for corrections or suggestions</strong></p>
+  <div class="ckd-scale-card" id="ckd-scale-card" style="display: none;">
+    <div class="card-title">CKD stage</div>
+    <div class="ckd-scale-summary" id="ckd-scale-summary"></div>
+    <div class="ckd-scale-bar">
+      <div class="ckd-zone z1">G1</div>
+      <div class="ckd-zone z2">G2</div>
+      <div class="ckd-zone z3a">G3a</div>
+      <div class="ckd-zone z3b">G3b</div>
+      <div class="ckd-zone z4">G4</div>
+      <div class="ckd-zone z5">G5</div>
+      <div class="ckd-marker" id="ckd-marker" style="left: 0;"></div>
+    </div>
+    <div class="ckd-scale-legend">
+      <span style="left: 16.667%;">90</span>
+      <span style="left: 33.333%;">60</span>
+      <span style="left: 50%;">45</span>
+      <span style="left: 66.667%;">30</span>
+      <span style="left: 83.333%;">15</span>
+      <span style="left: 100%; transform: translateX(-100%);">0</span>
+    </div>
+  </div>
+
+  <p class="disclaimer">For clinical decision support only. Verify all results before use. Enzymatic IDMS-traceable creatinine required for all formulas except Schwartz non-enzymatic mode. Results are estimates — trends over time are more informative than single values.<br><strong><a href="mailto:hteres@gmail.com" style="color: var(--accent); text-decoration: none;">Email us</a> for corrections or suggestions</strong></p>
 
 </div>
 
@@ -495,8 +693,9 @@ function toggleSelect(idx) {
   const chk = document.getElementById('chk-' + idx);
   if (chk) chk.className = 'result-checkbox' + (selectedForCopy.has(idx) ? ' checked' : '');
   updateCopyHint();
-  // auto-refresh the editable text area
+  // auto-refresh the editable text area and CKD scale
   refreshText();
+  updateCKDScale();
 }
 
 function updateCopyHint() {
@@ -520,11 +719,13 @@ function setFormat(fmt) {
 function buildCopyText() {
   if (selectedForCopy.size === 0) return '';
   const lines = [];
+  const stagesInSelection = [];
   // preserve order based on computedResults indexing
   for (let idx = 0; idx < computedResults.length; idx++) {
     if (selectedForCopy.has(idx) && computedResults[idx]) {
       const r = computedResults[idx];
       const valueStr = r.value.toFixed(1);
+      stagesInSelection.push(ckdStageLabel(r.value));
       if (copyFormat === 'he') {
         lines.push('GFR מוערך לפי (' + r.name + ') הינו ' + valueStr + ' מ"ל/דקה/1.73 מ"ר');
       } else {
@@ -532,7 +733,34 @@ function buildCopyText() {
       }
     }
   }
-  return lines.join(copyFormat === 'he' ? '. ' : ', ');
+  // Build the CKD summary tail (uses G1/G2/G3a/... labels, no English/Hebrew word wrapping)
+  const uniq = [];
+  stagesInSelection.forEach(s => { if (uniq.indexOf(s) === -1) uniq.push(s); });
+  let tail = '';
+  if (uniq.length === 1) {
+    tail = 'CKD ' + uniq[0].replace('G','');
+  } else if (uniq.length > 1) {
+    // sort by severity order
+    const order = ['G1','G2','G3a','G3b','G4','G5'];
+    uniq.sort((a,b) => order.indexOf(a) - order.indexOf(b));
+    const rangeStr = 'CKD ' + uniq[0].replace('G','') + ' - CKD ' + uniq[uniq.length-1].replace('G','');
+    tail = copyFormat === 'he'
+      ? 'מתאים ל- ' + rangeStr + ', כתלות בנוסחה'
+      : rangeStr + ' (depending on formula)';
+  }
+  const sep = copyFormat === 'he' ? '. ' : ', ';
+  const body = lines.join(sep);
+  return tail ? body + sep + tail : body;
+}
+
+// Return simple stage label like "G1", "G3a" for a numeric eGFR
+function ckdStageLabel(v) {
+  if (v >= 90) return 'G1';
+  if (v >= 60) return 'G2';
+  if (v >= 45) return 'G3a';
+  if (v >= 30) return 'G3b';
+  if (v >= 15) return 'G4';
+  return 'G5';
 }
 
 function refreshText() {
@@ -550,6 +778,7 @@ function clearText() {
     if (chk) chk.className = 'result-checkbox';
   });
   updateCopyHint();
+  updateCKDScale();
 }
 
 function copyText() {
@@ -572,7 +801,26 @@ function copyText() {
   });
 }
 
-function schwartz(h, cr, ne) { return (ne ? 0.55 : 0.413) * (h / cr); }
+function schwartzK(age, sex) {
+  // Classic 1976 Schwartz K values (non-enzymatic / Jaffe creatinine)
+  // - Low birth weight infants (<1 yr): 0.33
+  // - Term infants (<1 yr): 0.45
+  // - Children 1-13 yrs: 0.55
+  // - Adolescent females 13-17: 0.55
+  // - Adolescent males 13-17: 0.70
+  // Note: this app uses 0.45 as the default for infants <1 (term), since LBW status is unknown.
+  if (age < 1) return 0.45;
+  if (age < 13) return 0.55;
+  if (age <= 17) return sex === 'male' ? 0.70 : 0.55;
+  return 0.55; // fallback for adults (shouldn't be hit since pediatric only)
+}
+
+function schwartz(h, cr, ne, age, sex) {
+  // Bedside/2009 enzymatic uses fixed K = 0.413
+  // Classic/1976 non-enzymatic uses age/sex-specific K
+  const k = ne ? schwartzK(age, sex) : 0.413;
+  return k * (h / cr);
+}
 
 function ckidU25(age, sex, h, cr) {
   // Pierce CB et al., Kidney Int 2021 — continuous exponential kappa (NIDDK Table 1)
@@ -625,17 +873,19 @@ function calculate() {
   const sex = document.getElementById('sex').value;
   const h = parseFloat(document.getElementById('height').value);
   const cr = parseFloat(document.getElementById('creatinine').value);
+  const hasHeight = !isNaN(h) && h > 0;
 
   const noteEl = document.getElementById('note');
   const resEl = document.getElementById('results');
 
-  if (isNaN(age) || isNaN(h) || isNaN(cr) || cr <= 0 || h <= 0 || age < 0) {
-    resEl.innerHTML = '<div class="na-text" style="padding:8px 0">Enter valid values to see results.</div>';
+  if (isNaN(age) || isNaN(cr) || cr <= 0 || age < 0) {
+    resEl.innerHTML = '<div class="na-text" style="padding:8px 0">Enter age and creatinine to see results.</div>';
     noteEl.textContent = '';
     computedResults = [];
     selectedForCopy.clear();
     updateCopyHint();
     refreshText();
+    updateCKDScale();
     return;
   }
 
@@ -643,14 +893,15 @@ function calculate() {
   const prevCount = computedResults.length;
   computedResults = [];
 
-  if (age <= 16) {
-    const swLabel = nonEnzymatic ? 'Schwartz (K=0.55)' : 'Schwartz 2009';
-    computedResults.push({ name: swLabel, value: schwartz(h, cr, nonEnzymatic) });
+  if (hasHeight && age <= 16) {
+    const k = nonEnzymatic ? schwartzK(age, sex) : 0.413;
+    const swLabel = nonEnzymatic ? ('Schwartz (K=' + k + ')') : 'Schwartz 2009';
+    computedResults.push({ name: swLabel, value: schwartz(h, cr, nonEnzymatic, age, sex) });
   }
   // CKiD U25, EKFC, CKD-EPI: all developed on enzymatic creatinine.
   // For pediatric patients (<18), the bias from non-enzymatic SCr is too large to risk → hide them.
   // For adults (≥18), keep them visible with a warning.
-  if (age >= 1 && age < 25 && (!nonEnzymatic || age >= 18)) {
+  if (hasHeight && age >= 1 && age < 25 && (!nonEnzymatic || age >= 18)) {
     computedResults.push({ name: 'CKiD U25 2021', value: ckidU25(age, sex, h, cr) });
   }
   if (age >= 2 && age <= 25 && (!nonEnzymatic || age >= 18)) {
@@ -670,15 +921,17 @@ function calculate() {
   let html = '';
   let idx = 0;
 
-  if (age <= 16) {
+  if (hasHeight && age <= 16) {
     const warn = age < 1 ? 'Estimation only \u2014 limited validation under 1 year' : null;
-    const swLabel = nonEnzymatic ? 'Schwartz 2009 (K\u202f=\u202f0.55)' : 'Schwartz 2009 (K\u202f=\u202f0.413)';
-    const swSub = nonEnzymatic ? 'Non-enzymatic: 0.55 \u00d7 height/SCr' : 'Bedside: 0.413 \u00d7 height/SCr';
-    html += buildRow(idx++, swLabel, swSub, schwartz(h, cr, nonEnzymatic), false, 'Schwartz GJ et al., JASN 2009', warn, nonEnzymatic);
+    const k = nonEnzymatic ? schwartzK(age, sex) : 0.413;
+    const swLabel = nonEnzymatic ? ('Schwartz 1976 (K\u202f=\u202f' + k + ')') : 'Schwartz 2009 (K\u202f=\u202f0.413)';
+    const swSub = nonEnzymatic ? ('Non-enzymatic: ' + k + ' \u00d7 height/SCr') : 'Bedside: 0.413 \u00d7 height/SCr';
+    const ref = nonEnzymatic ? 'Schwartz GJ et al., Pediatrics 1976' : 'Schwartz GJ et al., JASN 2009';
+    html += buildRow(idx++, swLabel, swSub, schwartz(h, cr, nonEnzymatic, age, sex), false, ref, warn, nonEnzymatic);
   }
   // adult-mode warning for non-Schwartz formulas in non-enzymatic mode
   const neAdultWarn = (nonEnzymatic && age >= 18) ? 'Not formally validated for non-enzymatic creatinine \u2014 interpret with caution' : null;
-  if (age >= 1 && age < 25 && (!nonEnzymatic || age >= 18)) {
+  if (hasHeight && age >= 1 && age < 25 && (!nonEnzymatic || age >= 18)) {
     html += buildRow(idx++, 'CKiD U25 2021', 'Age- & sex-dependent \u03ba \u00d7 height/SCr', ckidU25(age, sex, h, cr), age < 18, 'Pierce CB et al., Kidney Int 2021', neAdultWarn, false);
   }
   if (age >= 2 && age <= 25 && (!nonEnzymatic || age >= 18)) {
@@ -690,6 +943,7 @@ function calculate() {
   }
 
   let notes = [];
+  if (!hasHeight) notes.push('\u2139 Height not provided \u2014 Schwartz and CKiD U25 hidden (they require height). Enter height to see all applicable formulas.');
   if (age < 1) notes.push('Age under 1 year \u2014 Schwartz result is an estimation only.');
   else if (age <= 16) notes.push('Formulas validated for ages 0\u201316.');
   if (age >= 1 && age <= 17) notes.push('CKiD U25 is the most recently validated pediatric equation.');
@@ -697,9 +951,9 @@ function calculate() {
   if (age > 25) notes.push('CKD-EPI 2021 is the KDIGO-recommended first-line equation. EKFC is a validated alternative.');
   if (nonEnzymatic) {
     if (age < 18) {
-      notes.push('\u26a0 Non-enzymatic mode: only Schwartz (K\u202f=\u202f0.55) is shown for pediatric patients. Other formulas were developed on enzymatic creatinine and the bias is too large to risk in children.');
+      notes.push('\u26a0 Non-enzymatic mode: 1976 Schwartz formula with age/sex-specific K (0.45 infants, 0.55 children, 0.55 girls 13\u201316, 0.70 boys 13\u201316). Other formulas hidden \u2014 not validated for non-enzymatic creatinine in children.');
     } else {
-      notes.push('\u26a0 Non-enzymatic mode: Schwartz uses K\u202f=\u202f0.55. Adult formulas (CKD-EPI, EKFC, CKiD U25) were developed on enzymatic creatinine \u2014 results shown but interpret with caution.');
+      notes.push('\u26a0 Non-enzymatic mode active. Adult formulas (CKD-EPI, EKFC, CKiD U25) were developed on enzymatic creatinine \u2014 results shown but interpret with caution.');
     }
   }
 
@@ -707,8 +961,121 @@ function calculate() {
   resEl.innerHTML = html || '<div class="na-text" style="padding:8px 0">No formula available for this age.</div>';
   updateCopyHint();
   refreshText();
+  updateCKDScale();
 }
 
+// === CKD scale visualization ===
+function eGFRtoPosition(v) {
+  const w = 100 / 6;
+  let zone, low, high, pos;
+  if (v >= 90) {
+    zone = 0; low = 90; high = 150;
+    const t = Math.min(1, (v - low) / (high - low));
+    pos = zone * w + (1 - t) * w;
+  } else if (v >= 60) {
+    zone = 1; low = 60; high = 89;
+    const t = (v - low) / (high - low);
+    pos = zone * w + (1 - t) * w;
+  } else if (v >= 45) {
+    zone = 2; low = 45; high = 59;
+    const t = (v - low) / (high - low);
+    pos = zone * w + (1 - t) * w;
+  } else if (v >= 30) {
+    zone = 3; low = 30; high = 44;
+    const t = (v - low) / (high - low);
+    pos = zone * w + (1 - t) * w;
+  } else if (v >= 15) {
+    zone = 4; low = 15; high = 29;
+    const t = (v - low) / (high - low);
+    pos = zone * w + (1 - t) * w;
+  } else {
+    zone = 5; low = 0; high = 14;
+    const t = Math.max(0, (v - low)) / (high - low);
+    pos = zone * w + (1 - t) * w;
+  }
+  return Math.max(0, Math.min(100, pos));
+}
+
+function updateCKDScale() {
+  const card = document.getElementById('ckd-scale-card');
+  const summary = document.getElementById('ckd-scale-summary');
+  const marker = document.getElementById('ckd-marker');
+  if (!card || !computedResults.length) {
+    if (card) card.style.display = 'none';
+    return;
+  }
+
+  const useSelected = selectedForCopy.size > 0;
+  const values = [];
+  const stages = [];
+  computedResults.forEach((r, i) => {
+    if (!useSelected || selectedForCopy.has(i)) {
+      values.push(r.value);
+      stages.push(ckdStageLabel(r.value));
+    }
+  });
+  if (!values.length) {
+    card.style.display = 'none';
+    return;
+  }
+  card.style.display = 'block';
+
+  const uniq = [];
+  stages.forEach(s => { if (uniq.indexOf(s) === -1) uniq.push(s); });
+  const order = ['G1','G2','G3a','G3b','G4','G5'];
+  uniq.sort((a,b) => order.indexOf(a) - order.indexOf(b));
+
+  let text;
+  if (uniq.length === 1) {
+    text = 'CKD ' + uniq[0].replace('G','');
+  } else {
+    text = 'CKD ' + uniq[0].replace('G','') + ' - CKD ' + uniq[uniq.length-1].replace('G','');
+  }
+  const detail = useSelected
+    ? (values.length === 1 ? 'Based on selected result' : 'Based on ' + values.length + ' selected results')
+    : (values.length === 1 ? 'Based on the shown result' : 'Range across ' + values.length + ' formulas shown');
+  summary.innerHTML = text + '<div class="stage-detail">' + detail + '</div>';
+
+  if (values.length === 1) {
+    const pos = eGFRtoPosition(values[0]);
+    marker.style.left = 'calc(' + pos + '% - 2px)';
+    marker.style.width = '4px';
+    marker.classList.remove('range');
+  } else {
+    const positions = values.map(eGFRtoPosition);
+    const minPos = Math.min.apply(null, positions);
+    const maxPos = Math.max.apply(null, positions);
+    marker.style.left = minPos + '%';
+    marker.style.width = Math.max(4, maxPos - minPos) + '%';
+    marker.classList.add('range');
+  }
+}
+
+// === Theme switching ===
+const THEMES = ['pink', 'blue', 'teal', 'neutral'];
+const THEME_STORAGE_KEY = 'egfr-friend-theme';
+
+function applyTheme(themeName) {
+  if (THEMES.indexOf(themeName) === -1) themeName = 'pink';
+  const root = document.documentElement;
+  THEMES.forEach(t => root.classList.remove('theme-' + t));
+  root.classList.add('theme-' + themeName);
+  document.querySelectorAll('.theme-swatch').forEach(sw => {
+    sw.classList.toggle('active', sw.dataset.theme === themeName);
+  });
+  try { localStorage.setItem(THEME_STORAGE_KEY, themeName); } catch (e) {}
+}
+
+function initTheme() {
+  let saved = 'pink';
+  try { saved = localStorage.getItem(THEME_STORAGE_KEY) || 'pink'; } catch (e) {}
+  applyTheme(saved);
+  document.querySelectorAll('.theme-swatch').forEach(sw => {
+    sw.addEventListener('click', function() { applyTheme(sw.dataset.theme); });
+  });
+}
+
+initTheme();
 calculate();
 </script>
 </body>
